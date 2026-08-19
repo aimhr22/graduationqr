@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>졸업을 축하합니다</title>
+<meta name="theme-color" content="#131A2A">
+<style>
+:root{
+  --ink:#131A2A;
+  --paper:#F2ECDD;
+  --gold:#D0A83F;
+  --muted:rgba(242,236,221,.55);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ink)}
+body{
+  color:var(--paper);
+  font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100dvh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:28px 20px 34px;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(120% 70% at 50% 0%, rgba(208,168,63,.13), transparent 60%);
+}
+main{position:relative;width:100%;max-width:560px;margin:0 auto}
+
+.dept{
+  text-align:center;font-size:12px;letter-spacing:.24em;color:var(--gold);
+  font-weight:700;margin:0 0 16px;
+}
+h1{
+  text-align:center;margin:0 0 30px;
+  font-family:'Nanum Myeongjo','Apple SD Gothic Neo',serif;
+  font-weight:800;line-height:1.35;letter-spacing:.03em;
+}
+h1 .nm{display:block;font-size:clamp(38px,12vw,54px);margin-bottom:8px;color:#FDF8EC}
+h1 .cg{display:block;font-size:clamp(17px,5vw,22px);font-weight:700;color:var(--paper)}
+h1 .nm b{
+  display:inline-block;font-weight:inherit;opacity:0;transform:translateY(16px);
+  animation:rise .65s cubic-bezier(.2,.75,.2,1) forwards;
+}
+h1 .cg{opacity:0;animation:rise .7s cubic-bezier(.2,.75,.2,1) .55s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+
+.player{
+  position:relative;width:100%;background:#000;border-radius:8px;overflow:hidden;
+  border:1px solid rgba(208,168,63,.28);
+  opacity:0;animation:rise .7s cubic-bezier(.2,.75,.2,1) .85s forwards;
+}
+video{
+  display:block;width:100%;max-height:68dvh;background:#000;
+}
+.cover{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:linear-gradient(180deg,rgba(19,26,42,.55),rgba(19,26,42,.8));
+  cursor:pointer;border:0;width:100%;padding:0;
+}
+.cover .ring{
+  width:78px;height:78px;border-radius:50%;border:1.5px solid var(--gold);
+  display:grid;place-items:center;background:rgba(19,26,42,.5);
+  transition:transform .18s;
+}
+.cover:hover .ring{transform:scale(1.06)}
+.cover .ring::before{
+  content:'';width:0;height:0;margin-left:5px;
+  border-left:19px solid var(--gold);
+  border-top:12px solid transparent;border-bottom:12px solid transparent;
+}
+.cover .lbl{
+  position:absolute;bottom:20px;font-size:12.5px;letter-spacing:.1em;color:var(--paper);
+}
+.fallback{
+  padding:40px 24px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.8;
+}
+footer{
+  text-align:center;font-size:11.5px;color:var(--muted);letter-spacing:.08em;
+  margin-top:22px;
+}
+@media (prefers-reduced-motion: reduce){
+  h1 .nm b,h1 .cg,.player{animation:none;opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script>
+(function(){
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function srcFrom(code){
+    if(!code) return null;
+    var i = code.indexOf(':'); if(i < 0) return null;
+    var t = code.slice(0,i), v = code.slice(i+1);
+    if(t === 'f'){
+      var k = v.indexOf('|'); if(k < 0) return null;
+      return { kind:'video', src:'https://firebasestorage.googleapis.com/v0/b/' + v.slice(0,k) +
+               '/o/' + encodeURIComponent(v.slice(k+1)) + '?alt=media' };
+    }
+    if(t === 'u'){
+      if(/\.(mp4|webm|mov|m4v)(\?|$)/i.test(v)) return { kind:'video', src:v };
+      return { kind:'frame', src:v };
+    }
+    if(t === 'y') return { kind:'frame', src:'https://www.youtube.com/embed/'+encodeURIComponent(v)+'?rel=0&playsinline=1' };
+    if(t === 'g') return { kind:'frame', src:'https://drive.google.com/file/d/'+encodeURIComponent(v)+'/preview' };
+    return null;
+  }
+
+  function letters(n){
+    if(!n) return '졸업생';
+    return n.split('').map(function(ch,i){
+      var d = (i*0.07).toFixed(2);
+      return '<b style="animation-delay:'+d+'s">' + (ch===' ' ? '&nbsp;' : esc(ch)) + '</b>';
+    }).join('');
+  }
+
+  function render(){
+    var q = new URLSearchParams(location.hash.replace(/^#/,''));
+    var name = q.get('n') || '';
+    var dept = q.get('d') || '';
+    var media = srcFrom(q.get('p') || '');
+
+    var html = '';
+    if(dept) html += '<p class="dept">'+esc(dept)+'</p>';
+    html += '<h1><span class="nm">'+letters(name)+'</span><span class="cg">졸업을 축하합니다</span></h1>';
+
+    if(media && media.kind === 'video'){
+      html += '<div class="player">' +
+                '<video id="v" playsinline preload="metadata" src="'+esc(media.src)+'"></video>' +
+                '<button class="cover" id="cover" aria-label="영상 재생">' +
+                  '<span class="ring"></span><span class="lbl">눌러서 재생</span>' +
+                '</button>' +
+              '</div>';
+    } else if(media && media.kind === 'frame'){
+      html += '<div class="player" style="aspect-ratio:16/9">' +
+                '<iframe src="'+esc(media.src)+'" style="width:100%;height:100%;border:0;position:absolute;inset:0" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="졸업 영상"></iframe>' +
+              '</div>';
+    } else {
+      html += '<div class="player"><div class="fallback">영상이 아직 준비되지 않았습니다.</div></div>';
+    }
+
+    html += '<footer>다시 보고 싶을 때 이 페이지를 저장해 두세요</footer>';
+
+    var app = document.getElementById('app');
+    app.innerHTML = html;
+    document.title = name ? name + ' 님, 졸업을 축하합니다' : '졸업을 축하합니다';
+
+    var cover = document.getElementById('cover');
+    var v = document.getElementById('v');
+    if(cover && v){
+      cover.addEventListener('click', function(){
+        cover.style.display = 'none';
+        v.setAttribute('controls','');
+        v.play().catch(function(){ v.muted = true; v.play().catch(function(){}); });
+      });
+      v.addEventListener('error', function(){
+        cover.style.display = 'none';
+        v.parentNode.innerHTML = '<div class="fallback">영상을 불러오지 못했습니다.<br>잠시 후 새로고침해 주세요.</div>';
+      });
+    }
+  }
+
+  render();
+  window.addEventListener('hashchange', render);
+})();
+</script>
+</body>
+</html>
