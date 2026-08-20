@@ -14,11 +14,13 @@
   --paper:#F2ECDD;
   --gold:#D0A83F;
   --muted:rgba(242,236,221,.55);
+  --muted-2:rgba(242,236,221,.72);
   --soft:'Gowun Batang','Apple SD Gothic Neo',serif;
   --hand:'Nanum Pen Script','Gowun Batang',cursive;
   --hand-en:'Caveat','Nanum Pen Script',cursive;
   --body:'Gowun Dodum','Pretendard','Apple SD Gothic Neo',system-ui,sans-serif;
   --body-en:'Pretendard',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -28,18 +30,28 @@ body{
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
 body.en{font-family:var(--body-en)}
-body::before{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(120% 55% at 50% 0%, rgba(208,168,63,.14), transparent 56%);
-}
-main{position:relative;z-index:1;width:100%;max-width:540px;margin:0 auto;padding:0 20px 70px}
 
-/* ---------- hero ---------- */
-.hero{min-height:74dvh;display:flex;flex-direction:column;justify-content:center;padding:40px 0 8px}
-.dept{
-  text-align:center;font-size:12px;letter-spacing:.24em;color:var(--gold);
-  font-weight:700;margin:0 0 18px;
-}
+/* ---------- 배경 ---------- */
+#bg{position:fixed;inset:-12% -12% -12% -12%;z-index:0;pointer-events:none;will-change:transform}
+#bg b{position:absolute;display:block;border-radius:50%;filter:blur(70px)}
+#bg .b1{width:62vw;height:62vw;top:-8vh;left:-14vw;background:rgba(208,168,63,.13);animation:drift1 34s ease-in-out infinite}
+#bg .b2{width:54vw;height:54vw;top:44%;right:-18vw;background:rgba(120,150,210,.10);animation:drift2 42s ease-in-out infinite}
+#bg .b3{width:46vw;height:46vw;bottom:2%;left:-10vw;background:rgba(208,168,63,.085);animation:drift1 50s ease-in-out infinite reverse}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(3vw,4vh)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-3vw,-4vh)}}
+
+main{position:relative;z-index:1;width:100%;max-width:540px;margin:0 auto;padding:0 22px 0}
+
+/* ---------- 등장 효과 ---------- */
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease), transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.slow{transition-duration:1.6s}
+.d1{transition-delay:.14s}
+.d2{transition-delay:.28s}
+
+/* ---------- 히어로 ---------- */
+.hero{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:44px 0 28px}
+.dept{text-align:center;font-size:12px;letter-spacing:.24em;color:var(--gold);font-weight:700;margin:0 0 20px}
 h1{text-align:center;margin:0;font-family:var(--soft);font-weight:700;letter-spacing:.01em;line-height:1.3}
 body.en h1{font-family:var(--body-en);letter-spacing:-.01em}
 h1 .nm{display:block;font-size:clamp(40px,12.5vw,56px);color:#FDF8EC;margin-bottom:10px}
@@ -47,76 +59,111 @@ body.en h1 .nm{font-size:clamp(34px,10vw,48px);font-weight:700}
 h1 .nm .sfx{font-size:.5em;color:var(--gold);letter-spacing:.02em;margin-left:.1em}
 h1 .cg{
   display:block;font-size:clamp(19px,5.4vw,25px);color:var(--paper);font-weight:400;
-  opacity:0;animation:rise .75s cubic-bezier(.2,.75,.2,1) .6s forwards;
+  opacity:0;animation:rise .9s var(--ease) .6s forwards;
 }
 h1 .nm em{
   font-style:normal;display:inline-block;opacity:0;transform:translateY(18px);
-  animation:rise .68s cubic-bezier(.2,.75,.2,1) forwards;
+  animation:rise .7s var(--ease) forwards;
 }
 @keyframes rise{to{opacity:1;transform:none}}
+.hero-sub{
+  text-align:center;margin:30px auto 0;max-width:23em;
+  font-family:var(--soft);font-size:14.5px;line-height:2;color:var(--muted-2);
+  opacity:0;animation:rise 1.1s var(--ease) 1.1s forwards;
+}
+body.en .hero-sub{font-family:var(--body-en);font-size:14px;line-height:1.9}
 
 .hint{
-  text-align:center;margin-top:34px;font-size:12px;letter-spacing:.16em;color:var(--muted);
-  opacity:0;animation:rise .8s ease 1.6s forwards;transition:opacity .4s;
+  text-align:center;margin-top:auto;padding-top:44px;font-size:11.5px;letter-spacing:.16em;
+  color:var(--muted);opacity:0;animation:rise 1s ease 1.9s forwards;transition:opacity .5s;
 }
 .hint.gone{opacity:0 !important}
 .hint .arw{
-  display:block;margin:7px auto 0;width:9px;height:9px;
+  display:block;margin:9px auto 0;width:9px;height:9px;
   border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);
-  transform:rotate(45deg);animation:bob 1.9s ease-in-out infinite;
+  transform:rotate(45deg);animation:bob 2.6s ease-in-out infinite;
 }
-@keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(3px,3px)}}
+@keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.55}50%{transform:rotate(45deg) translate(4px,4px);opacity:1}}
 
-/* ---------- section label ---------- */
-.sec{padding-top:70px}
-.label{
-  display:flex;align-items:center;gap:11px;margin-bottom:26px;
-  font-size:12.5px;letter-spacing:.14em;color:var(--gold);font-weight:700;
+/* ---------- 섹션 머리 ---------- */
+.chapter{padding-top:16dvh;text-align:center}
+.chapter h2{
+  font-family:var(--soft);font-size:clamp(21px,6vw,26px);font-weight:700;
+  margin:0;color:#FDF8EC;letter-spacing:.02em;
 }
-.label::after{content:'';flex:1;height:1px;background:rgba(208,168,63,.28)}
+body.en .chapter h2{font-family:var(--body-en);font-weight:700}
+.chapter .bar{display:block;width:34px;height:1px;background:var(--gold);margin:18px auto 0;opacity:.8}
+.chapter p{
+  margin:22px auto 0;max-width:24em;font-family:var(--soft);
+  font-size:14.5px;line-height:2;color:var(--muted-2);
+}
+body.en .chapter p{font-family:var(--body-en);font-size:13.5px;line-height:1.9}
 
-/* ---------- polaroids ---------- */
-.polas{display:flex;flex-direction:column;gap:34px;padding-bottom:8px}
+/* ---------- 장면 ---------- */
+.scene{padding:11dvh 0 0;display:flex;flex-direction:column}
+.scene:first-of-type{padding-top:9dvh}
 .pola{
-  position:relative;width:80%;background:#FBF7EC;padding:11px 11px 0;
-  box-shadow:0 16px 34px rgba(0,0,0,.45), 0 3px 8px rgba(0,0,0,.32);
-  opacity:0;transform:translateY(46px) rotate(0deg) scale(.97);
-  transition:opacity .75s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1);
+  position:relative;width:86%;background:#FBF7EC;padding:11px 11px 0;margin:0;
+  box-shadow:0 18px 38px rgba(0,0,0,.46), 0 3px 9px rgba(0,0,0,.3);
+  opacity:0;transition:opacity 1.15s var(--ease), transform 1.15s var(--ease);
 }
-.pola.in{opacity:1}
+.pola.left  {align-self:flex-start;transform:translate(-16px,38px) scale(.97) rotate(-1.6deg)}
+.pola.right {align-self:flex-end;  transform:translate(16px,38px)  scale(.97) rotate(1.6deg)}
+.pola.up    {align-self:center;    transform:translate(0,46px)     scale(.97) rotate(-1.1deg)}
+.pola.in{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}
 .pola img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;background:#2a3040}
 .pola .cap{
-  font-family:var(--hand);color:#2C3348;font-size:23px;line-height:1.25;
-  text-align:center;padding:9px 6px 15px;
+  font-family:var(--hand);color:#2C3348;font-size:24px;line-height:1.25;
+  text-align:center;padding:10px 6px 15px;margin:0;
 }
-body.en .pola .cap{font-family:var(--hand-en);font-size:21px;font-weight:600}
+body.en .pola .cap{font-family:var(--hand-en);font-size:22px;font-weight:600}
 .pola .tape{
-  position:absolute;top:-11px;left:50%;width:74px;height:22px;
+  position:absolute;top:-11px;left:50%;width:76px;height:22px;
   transform:translateX(-50%) rotate(-2deg);
-  background:linear-gradient(180deg, rgba(208,168,63,.42), rgba(208,168,63,.26));
-  border-left:1px solid rgba(255,255,255,.18);border-right:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(180deg, rgba(208,168,63,.42), rgba(208,168,63,.24));
+  border-left:1px solid rgba(255,255,255,.16);border-right:1px solid rgba(255,255,255,.16);
 }
-.pola:nth-child(odd){align-self:flex-start}
-.pola:nth-child(even){align-self:flex-end}
-.pola:nth-child(1).in{transform:rotate(-3.4deg)}
-.pola:nth-child(2).in{transform:rotate(2.9deg)}
-.pola:nth-child(3).in{transform:rotate(-2.2deg)}
-.pola:nth-child(4).in{transform:rotate(3.3deg)}
-.pola:nth-child(5).in{transform:rotate(-2.7deg)}
+.desc{
+  margin:22px 0 0;font-size:14px;line-height:2;color:var(--muted-2);
+  max-width:24em;
+}
+.scene.a-left .desc{align-self:flex-start;text-align:left}
+.scene.a-right .desc{align-self:flex-end;text-align:right}
+.scene.a-center .desc{align-self:center;text-align:center}
 
-/* ---------- player ---------- */
+/* ---------- 연결 요소 ---------- */
+.link{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:7dvh 0 0;opacity:0;transition:opacity 1.4s ease;
+}
+.link.in{opacity:1}
+.link s{display:block;width:1px;height:46px;background:linear-gradient(180deg,transparent,rgba(208,168,63,.45))}
+.link s.b{background:linear-gradient(180deg,rgba(208,168,63,.45),transparent)}
+.link i{display:block;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.75}
+
+/* ---------- 전환 문구 ---------- */
+.bridge{
+  padding:18dvh 0 0;text-align:center;
+}
+.bridge p{
+  margin:0 auto;max-width:22em;font-family:var(--soft);
+  font-size:clamp(15.5px,4.4vw,17.5px);line-height:2.1;color:#F6EFDD;
+}
+body.en .bridge p{font-family:var(--body-en);font-size:15px;line-height:1.95}
+
+/* ---------- 영상 ---------- */
 .player{
   position:relative;width:100%;background:#000;border-radius:10px;overflow:hidden;
-  border:1px solid rgba(208,168,63,.28);
+  border:1px solid rgba(208,168,63,.28);margin-top:34px;
 }
 video{display:block;width:100%;max-height:70dvh;background:#000}
 .cover{
   position:absolute;inset:0;display:grid;place-items:center;width:100%;padding:0;border:0;cursor:pointer;
-  background:linear-gradient(180deg,rgba(19,26,42,.48),rgba(19,26,42,.78));
+  background:linear-gradient(180deg,rgba(19,26,42,.46),rgba(19,26,42,.78));
 }
 .cover .ring{
   width:76px;height:76px;border-radius:50%;border:1.5px solid var(--gold);
-  display:grid;place-items:center;background:rgba(19,26,42,.5);transition:transform .18s;
+  display:grid;place-items:center;background:rgba(19,26,42,.5);transition:transform .2s;
 }
 .cover:hover .ring{transform:scale(1.06)}
 .cover .ring::before{
@@ -125,34 +172,56 @@ video{display:block;width:100%;max-height:70dvh;background:#000}
 }
 .cover .lbl{position:absolute;bottom:18px;font-size:13px;letter-spacing:.08em;color:var(--paper)}
 .fallback{padding:46px 24px;text-align:center;color:var(--muted);font-size:14px;line-height:1.85}
-
-/* ---------- closing ---------- */
-.closing{padding-top:82px;text-align:center}
-.closing .line{display:block;width:44px;height:1px;background:var(--gold);margin:0 auto 30px;opacity:.75}
-.closing p{
-  font-family:var(--hand);font-size:clamp(30px,8.6vw,42px);line-height:1.42;
-  margin:0;color:#FDF8EC;letter-spacing:.01em;
+.after-video{
+  margin:26px 0 0;text-align:center;font-family:var(--soft);
+  font-size:14px;line-height:1.95;color:var(--muted-2);
 }
-body.en .closing p{font-family:var(--hand-en);font-weight:600;line-height:1.3}
+body.en .after-video{font-family:var(--body-en);font-size:13.5px}
+
+/* ---------- 마무리 ---------- */
+.closing{padding:20dvh 0 0;text-align:center}
+.closing .line{display:block;width:38px;height:1px;background:var(--gold);margin:0 auto 32px;opacity:.75}
+.closing .msg{
+  font-family:var(--soft);font-size:clamp(15px,4.3vw,17px);line-height:2.25;
+  color:#F6EFDD;margin:0 auto;max-width:23em;
+}
+body.en .closing .msg{font-family:var(--body-en);font-size:14.5px;line-height:2}
+.closing .msg span{display:block}
+.closing .msg span + span{margin-top:1.6em}
+.closing .bless{
+  font-family:var(--hand);font-size:clamp(30px,8.4vw,40px);line-height:1.4;
+  margin:38px 0 0;color:#FDF8EC;
+}
+body.en .closing .bless{font-family:var(--hand-en);font-weight:600}
 .closing .from{
-  font-family:var(--soft);font-size:13.5px;color:var(--muted);
-  letter-spacing:.1em;margin-top:24px;
+  font-family:var(--soft);font-size:12.5px;color:var(--muted);
+  letter-spacing:.08em;margin-top:30px;line-height:1.7;
 }
 body.en .closing .from{font-family:var(--body-en)}
-footer{text-align:center;font-size:11.5px;color:var(--muted);letter-spacing:.08em;margin-top:56px}
 
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
+/* ---------- 진짜 마지막 ---------- */
+.coda{
+  min-height:66dvh;display:flex;align-items:center;justify-content:center;
+  padding:0 0 16dvh;text-align:center;
+}
+.coda p{
+  margin:0;font-family:var(--hand);font-size:clamp(21px,5.6vw,26px);
+  color:var(--muted-2);letter-spacing:.02em;line-height:1.7;max-width:20em;
+}
+body.en .coda p{font-family:var(--hand-en);font-weight:500;font-size:clamp(19px,5vw,24px)}
+.coda.rv{transform:translateY(18px);transition:opacity 2.1s ease, transform 2.1s var(--ease)}
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  h1 .nm em,h1 .cg,.hint{animation:none;opacity:1;transform:none}
+  h1 .nm em,h1 .cg,.hero-sub,.hint{animation:none;opacity:1;transform:none}
   .hint .arw{animation:none}
-  .rv,.pola{opacity:1;transform:none;transition:none}
+  #bg b{animation:none}
+  .rv,.pola,.link{opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
 <body>
+<div id="bg" aria-hidden="true"><b class="b1"></b><b class="b2"></b><b class="b3"></b></div>
 <main id="app"></main>
 
 <script>
@@ -161,20 +230,8 @@ footer{text-align:center;font-size:11.5px;color:var(--muted);letter-spacing:.08e
 var DEPT_NAME    = 'AI경영학과 2026';
 var DEPT_NAME_EN = 'AI Business Administration 2026';
 
-var CLOSING_KO = '앞으로의 길을\n경영학과가 응원하겠습니다';
-var CLOSING_EN = 'Your Business Administration family\nis cheering you on!';
-
-var SIGN_KO = '';   // 비우면 학과명이 들어갑니다
-var SIGN_EN = '';
-
-/* 폴라로이드 설명 — 순서는 아래 사진 순서와 같습니다 */
-var CAPS = [
-  ['입학하던 날',      'Where it all began'],
-  ['경영학과 사람들',   'Our department'],
-  ['체육대회의 봄',     'Spring sports day'],
-  ['우송제, 우리 부스', 'Our festival booth'],
-  ['밤을 밝힌 무대',    'Festival nights']
-];
+var SIGN_KO = "AI경영학과 제22대 학생회 ‘해랑’ 드림";
+var SIGN_EN = "From HAERANG, the 22nd Student Council\nAI Business Administration";
 
 /* ═══════════════════════════════════════ */
 
@@ -187,18 +244,62 @@ var PHOTO_SRC = [
 ];
 
 (function(){
+
+  /* 사진 순서대로 — [제목, 설명] */
+  var SCENES = {
+    ko: [
+      ['처음 만났던 날',   '모든 것이 낯설었던 그날,\n우리의 대학생활이 시작되었습니다.'],
+      ['함께했던 우리',   '수많은 하루를 함께 보내며\n어느새 서로에게 익숙한 존재가 되었습니다.'],
+      ['뜨거웠던 체육대회', '목이 쉬도록 응원하고 함께 뛰며\n학과가 하나가 되었던 시간이었습니다.'],
+      ['우리의 우송제',   '직접 부스를 준비하고 운영하며 우리 학과의 매력을 알리고,\n다양한 학과의 색깔도 함께 즐길 수 있었습니다.'],
+      ['축제의 밤',      '공연과 음악, 사람들로 가득했던 캠퍼스에서\n대학축제만의 특별한 분위기를 함께 즐겼습니다.']
+    ],
+    en: [
+      ['The day we first met', 'Everything felt unfamiliar that day,\nand that was where our university life began.'],
+      ['The people we became', 'Through countless ordinary days together,\nwe grew familiar to one another.'],
+      ['Sports day',           'We cheered until our voices gave out and ran side by side,\nand the department became one.'],
+      ['Our Woosong Festival', 'We prepared and ran our own booth to show what our department is about,\nand enjoyed the colours of every other department too.'],
+      ['Festival nights',      'On a campus full of music, performances and people,\nwe shared what only a campus festival feels like.']
+    ]
+  };
+
   var T = {
-    ko:{ cg:'졸업을 축하합니다!', sfx:'님의', memories:'우송에서의 추억',
-         ceremony:'학위기 수여', play:'눌러서 재생', scroll:'아래로 내려보세요',
-         noVideo:'영상이 아직 준비되지 않았습니다.',
-         failVideo:'영상을 불러오지 못했습니다.<br>잠시 후 새로고침해 주세요.',
-         save:'다시 보고 싶을 때 이 페이지를 저장해 두세요', from:' 드림', who:'졸업생' },
-    en:{ cg:'Congratulations on your graduation!', sfx:'',
-         memories:'Memories at Woosong', ceremony:'Your degree ceremony',
-         play:'Tap to play', scroll:'Scroll down',
-         noVideo:'The video is not ready yet.',
-         failVideo:"Couldn't load the video.<br>Please refresh in a moment.",
-         save:'Save this page to watch it again', from:'', who:'Graduate' }
+    ko:{
+      cg:'졸업을 축하합니다!', sfx:'님의', who:'졸업생',
+      heroSub:'우송에서 함께한 시간들을 추억하며,\n졸업의 순간을 이 페이지에 담았습니다.',
+      scroll:'아래로 내려보세요',
+      memTitle:'우송에서의 추억',
+      memSub:'함께 웃고, 고민하고, 같은 시간을 보냈던 순간들을 돌아봅니다.\n평범했던 하루들까지도 지나고 보니 우리 대학생활의 한 장면이 되었습니다.',
+      bridge:'그렇게 쌓인 시간 끝에,\n오늘 우리는 졸업이라는 새로운 출발점에 섰습니다.',
+      cerTitle:'졸업장 수여',
+      cerSub:'수많은 시간 끝에 마주한 졸업의 순간,\n지금까지의 노력과 새로운 시작을 함께 축하합니다.',
+      afterVideo:'오늘의 이 순간이 오래도록 좋은 날로 남기를 바랍니다.',
+      closing:['함께했던 시간은 추억으로 남고,\n오늘부터 또 다른 이야기가 시작됩니다.',
+               '어디에서 어떤 모습으로 나아가든\n앞으로의 모든 날에 좋은 사람과 좋은 순간들이 함께하기를 바랍니다.'],
+      bless:'졸업을 진심으로\n축하드립니다',
+      coda:'언젠가 오늘이 그리워질 때,\n다시 찾아와 주세요.',
+      play:'눌러서 재생',
+      noVideo:'영상이 아직 준비되지 않았습니다.',
+      failVideo:'영상을 불러오지 못했습니다.<br>잠시 후 새로고침해 주세요.'
+    },
+    en:{
+      cg:'Congratulations on your graduation!', sfx:'', who:'Graduate',
+      heroSub:'Looking back on the time we shared at Woosong,\nwe gathered this moment of graduation here.',
+      scroll:'Scroll down',
+      memTitle:'Memories at Woosong',
+      memSub:'The days we laughed, worried and spent side by side.\nEven the ordinary ones turned out to be scenes from our university life.',
+      bridge:'At the end of all those days,\ntoday we stand at a new starting point called graduation.',
+      cerTitle:'Conferral of Diploma',
+      cerSub:'After all those hours, this is the moment of graduation —\nwe celebrate the effort behind you and the beginning ahead.',
+      afterVideo:'May this moment stay with you as a good day for a long time.',
+      closing:['The time we shared becomes memory,\nand from today another story begins.',
+               'Wherever you go and whoever you become,\nmay good people and good moments meet you on every day ahead.'],
+      bless:'Congratulations\non your graduation',
+      coda:'Whenever you miss today,\ncome back and visit.',
+      play:'Tap to play',
+      noVideo:'The video is not ready yet.',
+      failVideo:"Couldn't load the video.<br>Please refresh in a moment."
+    }
   };
 
   function esc(s){
@@ -229,10 +330,14 @@ var PHOTO_SRC = [
     }).join('');
   }
 
+  var ENTER = ['left','right','up','right','left'];
+  var ALIGN = { left:'a-left', right:'a-right', up:'a-center' };
+
   function render(){
     var q = new URLSearchParams(location.hash.replace(/^#/,''));
     var en = (q.get('l') || '').toLowerCase() === 'en';
     var t  = en ? T.en : T.ko;
+    var scenes = en ? SCENES.en : SCENES.ko;
     var name = q.get('n') || '';
     var dept = q.get('d') || (en ? DEPT_NAME_EN : DEPT_NAME);
     var mine = fromCode(q.get('p') || '');
@@ -240,58 +345,72 @@ var PHOTO_SRC = [
     document.documentElement.lang = en ? 'en' : 'ko';
     document.body.className = en ? 'en' : '';
 
-    var html = '';
+    var h = '';
 
-    /* 히어로 */
-    html += '<section class="hero">';
-    if(dept) html += '<p class="dept">'+esc(dept)+'</p>';
-    html += '<h1><span class="nm">'+letters(name, t.who) +
-            (t.sfx ? '<span class="sfx">'+t.sfx+'</span>' : '') + '</span>' +
-            '<span class="cg">'+esc(t.cg)+'</span></h1>';
-    html += '<p class="hint" id="hint">'+esc(t.scroll)+'<span class="arw"></span></p>';
-    html += '</section>';
+    /* 1. 첫 화면 */
+    h += '<section class="hero">';
+    if(dept) h += '<p class="dept">'+esc(dept)+'</p>';
+    h += '<h1><span class="nm">'+letters(name, t.who) +
+         (t.sfx ? '<span class="sfx">'+t.sfx+'</span>' : '') + '</span>' +
+         '<span class="cg">'+esc(t.cg)+'</span></h1>';
+    h += '<p class="hero-sub">'+nl(t.heroSub)+'</p>';
+    h += '<p class="hint" id="hint">'+esc(t.scroll)+'<span class="arw"></span></p>';
+    h += '</section>';
 
-    /* 폴라로이드 */
-    if(typeof PHOTO_SRC !== 'undefined' && PHOTO_SRC.length){
-      html += '<section class="sec"><p class="label rv">'+esc(t.memories)+'</p><div class="polas">';
+    /* 2. 우송에서의 추억 */
+    h += '<section class="chapter rv"><h2>'+esc(t.memTitle)+'</h2><span class="bar"></span>' +
+         '<p>'+nl(t.memSub)+'</p></section>';
+
+    /* 3. 장면들 */
+    if(typeof PHOTO_SRC !== 'undefined'){
       PHOTO_SRC.forEach(function(src, i){
-        var cap = (CAPS[i] || [])[en ? 1 : 0] || '';
-        html += '<figure class="pola">' +
-                  '<span class="tape"></span>' +
-                  '<img src="'+src+'" alt="" loading="lazy">' +
-                  (cap ? '<figcaption class="cap">'+esc(cap)+'</figcaption>' : '') +
-                '</figure>';
+        var e = ENTER[i % ENTER.length];
+        var sc = scenes[i] || ['',''];
+        if(i > 0) h += '<div class="link rv"><s></s><i></i><s class="b"></s></div>';
+        h += '<section class="scene '+ALIGN[e]+'">' +
+               '<figure class="pola '+e+'">' +
+                 '<span class="tape"></span>' +
+                 '<img src="'+src+'" alt="" loading="lazy">' +
+                 (sc[0] ? '<figcaption class="cap">'+esc(sc[0])+'</figcaption>' : '') +
+               '</figure>' +
+               (sc[1] ? '<p class="desc rv d2">'+nl(sc[1])+'</p>' : '') +
+             '</section>';
       });
-      html += '</div></section>';
     }
 
-    /* 개인 영상 */
-    html += '<section class="sec"><p class="label rv">'+esc(t.ceremony)+'</p><div class="rv">';
-    html += mine
+    /* 4. 전환 문구 */
+    h += '<section class="bridge rv slow"><p>'+nl(t.bridge)+'</p></section>';
+
+    /* 5. 졸업장 수여 */
+    h += '<section class="chapter rv"><h2>'+esc(t.cerTitle)+'</h2><span class="bar"></span>' +
+         '<p>'+nl(t.cerSub)+'</p></section>';
+    h += '<section class="rv d1">';
+    h += mine
       ? (mine.kind === 'video'
           ? '<div class="player"><video id="v1" playsinline preload="metadata" src="'+esc(mine.src)+'"></video>' +
             '<button class="cover" aria-label="'+esc(t.play)+'"><span class="ring"></span><span class="lbl">'+esc(t.play)+'</span></button></div>'
           : '<div class="player" style="aspect-ratio:16/9"><iframe src="'+esc(mine.src)+'" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="graduation video"></iframe></div>')
       : '<div class="player"><div class="fallback">'+esc(t.noVideo)+'</div></div>';
-    html += '</div></section>';
+    h += '<p class="after-video">'+nl(t.afterVideo)+'</p></section>';
 
-    /* 마무리 */
-    var closing = en ? CLOSING_EN : CLOSING_KO;
-    var sign = (en ? SIGN_EN : SIGN_KO) || (dept ? dept + t.from : '');
-    html += '<section class="closing rv"><span class="line"></span>' +
-              '<p>'+nl(closing)+'</p>' +
-              (sign ? '<p class="from">'+esc(sign)+'</p>' : '') +
-            '</section>';
+    /* 6. 마무리 축하 */
+    var sign = en ? SIGN_EN : SIGN_KO;
+    h += '<section class="closing rv slow"><span class="line"></span>' +
+           '<div class="msg">' + t.closing.map(function(p){ return '<span>'+nl(p)+'</span>'; }).join('') + '</div>' +
+           '<p class="bless">'+nl(t.bless)+'</p>' +
+           (sign ? '<p class="from">'+nl(sign)+'</p>' : '') +
+         '</section>';
 
-    html += '<footer>'+esc(t.save)+'</footer>';
+    /* 7. 진짜 마지막 */
+    h += '<section class="coda rv slow"><p>'+nl(t.coda)+'</p></section>';
 
     var app = document.getElementById('app');
-    app.innerHTML = html;
+    app.innerHTML = h;
     document.title = name
       ? (en ? 'Congratulations, ' + name + '!' : name + ' 님의 졸업을 축하합니다')
       : (en ? 'Congratulations!' : '졸업을 축하합니다');
 
-    /* 재생 */
+    /* 영상 재생 — 기존 방식 그대로 */
     var btn = app.querySelector('.cover'), v = document.getElementById('v1');
     if(btn && v){
       btn.addEventListener('click', function(){
@@ -311,7 +430,7 @@ var PHOTO_SRC = [
         es.forEach(function(e){
           if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
         });
-      }, { threshold:.14, rootMargin:'0px 0px -6% 0px' });
+      }, { threshold:.12, rootMargin:'0px 0px -8% 0px' });
       items.forEach(function(el){ io.observe(el); });
     } else {
       items.forEach(function(el){ el.classList.add('in'); });
@@ -320,11 +439,25 @@ var PHOTO_SRC = [
     var hint = document.getElementById('hint');
     if(hint){
       var hide = function(){
-        if(window.scrollY > 40){ hint.classList.add('gone'); window.removeEventListener('scroll', hide); }
+        if(window.scrollY > 50){ hint.classList.add('gone'); window.removeEventListener('scroll', hide); }
       };
       window.addEventListener('scroll', hide, { passive:true });
     }
   }
+
+  /* 배경 미세 패럴랙스 */
+  (function(){
+    var bg = document.getElementById('bg'), tick = false;
+    if(!bg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    window.addEventListener('scroll', function(){
+      if(tick) return;
+      tick = true;
+      requestAnimationFrame(function(){
+        bg.style.transform = 'translate3d(0,' + (-window.scrollY * 0.08).toFixed(1) + 'px,0)';
+        tick = false;
+      });
+    }, { passive:true });
+  })();
 
   render();
   window.addEventListener('hashchange', render);
