@@ -224,6 +224,27 @@ body.en .closing .from{font-family:var(--body-en);font-size:14px;letter-spacing:
 body.en .coda p{font-family:var(--hand-en);font-weight:500;font-size:clamp(23px,6vw,29px)}
 .coda.rv{transform:translateY(18px);transition:opacity 2.1s ease, transform 2.1s var(--ease)}
 
+/* ---------- 중국어 ---------- */
+body.zh{
+  --soft:'Noto Serif SC','Songti SC','Source Han Serif SC',serif;
+  --hand:'Ma Shan Zheng','Noto Serif SC','Songti SC',cursive;
+  --body:'Noto Serif SC','PingFang SC','Microsoft YaHei',serif;
+  font-family:var(--body);
+}
+body.zh h1 .nm{font-size:clamp(38px,12vw,54px)}
+body.zh h1 .nm .sfx{font-size:.42em}
+body.zh .hero-sub{font-size:15px;line-height:2.05}
+body.zh .chapter p{font-size:15px;line-height:2.05}
+body.zh .desc{font-size:14.5px;line-height:2.05}
+body.zh .pola .cap{font-size:27px;padding-bottom:16px}
+body.zh .closing .bless{font-size:clamp(32px,9vw,44px);line-height:1.5}
+body.zh .coda p{font-size:clamp(22px,5.8vw,27px);line-height:1.75}
+/* 중국어는 어절 개념이 없어 keep-all 이면 줄이 안 바뀝니다 */
+body.zh .desc,body.zh .chapter p,body.zh .hero-sub,body.zh .bridge p,
+body.zh .closing .msg,body.zh .closing .bless,body.zh .coda p,body.zh .after-video{
+  word-break:normal;
+}
+
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   h1 .nm em,h1 .cg,.hero-sub,.hint{animation:none;opacity:1;transform:none}
@@ -244,9 +265,11 @@ body.en .coda p{font-family:var(--hand-en);font-weight:500;font-size:clamp(23px,
 
 var DEPT_NAME    = 'AI경영학과 2026';
 var DEPT_NAME_EN = 'AI Business Administration 2026';
+var DEPT_NAME_ZH = 'AI经营学系 2026';
 
 var SIGN_KO = "AI경영학과 제22대 학생회 ‘해랑’ 드림";
 var SIGN_EN = "From HAERANG, the 22nd Student Council\nAI Business Administration";
+var SIGN_ZH = "AI经营学系 第22届学生会 HAERANG 敬上";
 
 /* ═══════════════════════════════════════ */
 
@@ -275,6 +298,13 @@ var PHOTO_SRC = [
       ['Sports day',           'We cheered until our voices gave out and ran side by side,\nand the department became one.'],
       ['Our Woosong Festival', 'We prepared and ran our own booth to show what our department is about,\nand enjoyed the colours of every other department too.'],
       ['Festival nights',      'On a campus full of music, performances and people,\nwe shared what only a campus festival feels like.']
+    ],
+    zh: [
+      ['初次相遇的那天', '一切都还陌生的那一天，\n我们的大学生活就此开始。'],
+      ['一起走过的我们', '在无数个平常的日子里，\n我们渐渐成了彼此熟悉的人。'],
+      ['热闹的运动会',   '喊到嗓子沙哑，一起奔跑，\n那是全系凝聚成一体的时光。'],
+      ['我们的又松祭',   '亲手筹备并经营我们的摊位，\n展示本系的魅力，\n也一同感受了各个系的色彩。'],
+      ['庆典之夜',      '在充满表演、音乐与人群的校园里，\n我们共享了大学庆典独有的气氛。']
     ]
   };
 
@@ -314,8 +344,36 @@ var PHOTO_SRC = [
       play:'Tap to play',
       noVideo:'The video is not ready yet.',
       failVideo:"Couldn't load the video.<br>Please refresh in a moment."
+    },
+    zh:{
+      cg:'恭喜你顺利毕业！', sfx:'同学', who:'毕业生',
+      heroSub:'谨以此页回望我们在又松共度的时光，\n记录下毕业的这一刻。',
+      scroll:'向下滑动',
+      memTitle:'在又松的回忆',
+      memSub:'一起欢笑、一起烦恼、一起走过的日子。\n那些平凡的每一天，如今都成了大学生活里的一幕。',
+      bridge:'在这样一天天累积的时光尽头，\n今天我们站上了名为毕业的新起点。',
+      cerTitle:'毕业证书授予',
+      cerSub:'走过无数个日夜，终于迎来毕业的这一刻，\n祝贺你至今的努力，也祝福你全新的开始。',
+      afterVideo:'愿今天的这一刻长久地留在你的记忆里，成为美好的一天。',
+      closing:['共度的时光化作回忆，\n从今天起，另一个故事开始了。',
+               '无论你走向何方、成为怎样的人，\n愿今后的每一天都有好的人与好的时刻相伴。'],
+      bless:'衷心祝贺你\n顺利毕业',
+      coda:'当有一天你想念今天时，\n请再回来看看。',
+      play:'点击播放',
+      noVideo:'影片尚未准备好。',
+      failVideo:'影片加载失败。<br>请稍后刷新页面。'
     }
   };
+
+  var zhFontsAdded = false;
+  function loadZhFonts(){
+    if(zhFontsAdded) return;
+    zhFontsAdded = true;
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Ma+Shan+Zheng&display=swap';
+    document.head.appendChild(l);
+  }
 
   function esc(s){
     return String(s==null?'':s).replace(/[&<>"']/g,function(c){
@@ -350,15 +408,18 @@ var PHOTO_SRC = [
 
   function render(){
     var q = new URLSearchParams(location.hash.replace(/^#/,''));
-    var en = (q.get('l') || '').toLowerCase() === 'en';
-    var t  = en ? T.en : T.ko;
-    var scenes = en ? SCENES.en : SCENES.ko;
+    var L = (q.get('l') || '').toLowerCase();
+    if(L !== 'en' && L !== 'zh') L = 'ko';
+    var en = L === 'en', zh = L === 'zh';
+    var t  = T[L];
+    var scenes = SCENES[L];
     var name = q.get('n') || '';
-    var dept = q.get('d') || (en ? DEPT_NAME_EN : DEPT_NAME);
+    var dept = q.get('d') || (en ? DEPT_NAME_EN : zh ? DEPT_NAME_ZH : DEPT_NAME);
     var mine = fromCode(q.get('p') || '');
 
-    document.documentElement.lang = en ? 'en' : 'ko';
-    document.body.className = en ? 'en' : '';
+    document.documentElement.lang = zh ? 'zh-CN' : L;
+    document.body.className = L === 'ko' ? '' : L;
+    if(zh) loadZhFonts();
 
     var h = '';
 
@@ -409,7 +470,7 @@ var PHOTO_SRC = [
     h += '<p class="after-video">'+nl(t.afterVideo)+'</p></section>';
 
     /* 6. 마무리 축하 */
-    var sign = en ? SIGN_EN : SIGN_KO;
+    var sign = en ? SIGN_EN : zh ? SIGN_ZH : SIGN_KO;
     h += '<section class="closing rv slow"><span class="line"></span>' +
            '<div class="msg">' + t.closing.map(function(p){ return '<span>'+nl(p)+'</span>'; }).join('') + '</div>' +
            '<p class="bless">'+nl(t.bless)+'</p>' +
@@ -422,8 +483,8 @@ var PHOTO_SRC = [
     var app = document.getElementById('app');
     app.innerHTML = h;
     document.title = name
-      ? (en ? 'Congratulations, ' + name + '!' : name + ' 님의 졸업을 축하합니다')
-      : (en ? 'Congratulations!' : '졸업을 축하합니다');
+      ? (en ? 'Congratulations, ' + name + '!' : zh ? name + ' 同学，恭喜毕业！' : name + ' 님의 졸업을 축하합니다')
+      : (en ? 'Congratulations!' : zh ? '恭喜毕业！' : '졸업을 축하합니다');
 
     /* 영상 재생 — 기존 방식 그대로 */
     var btn = app.querySelector('.cover'), v = document.getElementById('v1');
